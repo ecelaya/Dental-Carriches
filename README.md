@@ -11,9 +11,10 @@ HTML5 · CSS3 · JS vanilla · WebP
 | Archivo | Descripción |
 |---|---|
 | `index.html` | Home |
-| `implantes` / `ortodoncia` / `blanqueamiento` / `endodoncia` / `periodoncia` / `cirugia.html` | Especialidades |
-| `dra-carmen-lopez-carriches.html` etc. | Equipo |
+| `odontologia-general` / `implantes` / `ortodoncia` / `estetica-dental` / `protesis-dental` / `odontopediatria` / `endodoncia` / `periodoncia` / `cirugia.html` | Especialidades |
+| `sobre-nosotros.html` | La clínica y el equipo |
 | `politica-privacidad` / `aviso-legal` / `politica-cookies.html` | Legal |
+| `404.html` | Página de error |
 
 ## Estructura
 ```
@@ -28,6 +29,9 @@ HTML5 · CSS3 · JS vanilla · WebP
 ```
 
 ## SEO
-- Schema.org `LocalBusiness` + `Dentist` + `Person` + `FAQPage`
+- Schema.org: `Dentist`, `MedicalProcedure`, `Person` y `FAQPage`
 - Sitemap y `robots.txt`
-- Meta OG para redes sociales
+- Meta OG para redes sociales en la portada
+
+## Despliegue
+GitHub Actions publica la web en IONOS por SFTP ([deploy.yml](.github/workflows/deploy.yml)).
