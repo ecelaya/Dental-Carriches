@@ -33,7 +33,8 @@ jobs:
           # Usuario como argumento propio y contraseña leída de LFTP_PASSWORD:
           # así lftp no tiene que interpretar comillas ni comas en ninguno de los dos.
           lftp -u "$SFTP_USER" --env-password -p "$SFTP_PORT" "sftp://$SFTP_HOST" <<EOF
-          set sftp:auto-confirm yes
+          set sftp:auto-confirm no
+          set sftp:connect-program "ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$GITHUB_WORKSPACE/.github/known_hosts"
           set net:max-retries 3
           set net:timeout 30
           mirror --reverse --verbose --parallel=4 --exclude-glob .git/ --exclude-glob .github/ --exclude-glob .claude/ --exclude-glob .gitignore --exclude-glob README.md ./ $REMOTE_DIR
